@@ -1,6 +1,6 @@
 import { createMiddleware } from '@tanstack/react-start';
 
-import { getResponseHeaders, setResponseHeaders } from '@tanstack/react-start/server';
+import { setResponseHeader } from '@tanstack/react-start/server';
 import { getSanityStudioUrl } from '@/constants/config.ts';
 
 export const securityMiddleware = createMiddleware().server(({ next }) => {
@@ -30,26 +30,22 @@ export const securityMiddleware = createMiddleware().server(({ next }) => {
 	// Replace newline characters and spaces
 	const contentSecurityPolicyHeaderValue = csp.replace(/\s{2,}/g, ' ').trim();
 
-	const headers = getResponseHeaders();
-
 	// Content Security Policy
-	headers.set('Content-Security-Policy', contentSecurityPolicyHeaderValue);
+	setResponseHeader('Content-Security-Policy', contentSecurityPolicyHeaderValue);
 
 	// Don't set X-Frame-Options when we want to allow specific origins
 	// X-Frame-Options: ALLOW-FROM is deprecated and not supported in modern browsers
 	// We rely on CSP frame-ancestors instead
-	headers.set('X-Content-Type-Options', 'nosniff');
+	setResponseHeader('X-Content-Type-Options', 'nosniff');
 
 	// XSS Protection (legacy browsers)
-	headers.set('X-XSS-Protection', '1; mode=block');
+	setResponseHeader('X-XSS-Protection', '1; mode=block');
 
 	// Referrer Policy
-	headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
+	setResponseHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
 
 	// Permissions Policy
-	headers.set('Permissions-Policy', 'geolocation=(), microphone=(), camera=(), payment=()');
-
-	setResponseHeaders(headers);
+	setResponseHeader('Permissions-Policy', 'geolocation=(), microphone=(), camera=(), payment=()');
 
 	return next({
 		context: {
