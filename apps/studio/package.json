@@ -20,18 +20,18 @@
 		"import-authors": "ts-node src/scripts/importAuthors.ts"
 	},
 	"dependencies": {
-		"@sanity/vision": "^6.18.0",
-		"lucide-react": "^1.55.0",
-		"react": "^19.3.0",
-		"react-dom": "^19.3.0",
-		"sanity": "^6.18.0",
-		"sanity-plugin-documents-pane": "^4.1.22",
-		"styled-components": "^6.5.3"
+		"@sanity/vision": "^7.0.0",
+		"lucide-react": "^1.91.0",
+		"react": "^19.3.1",
+		"react-dom": "^19.3.1",
+		"sanity": "^7.0.0",
+		"sanity-plugin-documents-pane": "^5.0.2",
+		"styled-components": "^6.7.0"
 	},
 	"devDependencies": {
-		"@commitlint/cli": "^21.2.3",
-		"@commitlint/config-conventional": "^21.2.3",
-		"@types/react": "^19.3.0",
+		"@commitlint/cli": "^21.3.0",
+		"@commitlint/config-conventional": "^21.3.0",
+		"@types/react": "^19.3.4",
 		"ts-node": "^10.9.2",
 		"typescript": "^7.0.2"
 	}
