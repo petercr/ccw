@@ -33,6 +33,22 @@
 		"vite-plus": "1.10.0"
 	},
 	"overrides": {
+		"@mapbox/node-pre-gyp": {
+			"tar": "^8.1.2"
+		},
+		"@oclif/core": {
+			"minimatch": "^11.0.13"
+		},
+		"@vanilla-extract/css": {
+			"css-what": "^8.1.0"
+		},
+		"@vercel/frameworks": {
+			"js-yaml": "^3.15.3",
+			"smol-toml": "^1.9.1"
+		},
+		"readdir-glob": {
+			"minimatch": "^11.0.13"
+		},
 		"vite": "npm:@voidzero-dev/vite-plus-core@8.4.2000",
 		"vitest": "5.1.2"
 	},
